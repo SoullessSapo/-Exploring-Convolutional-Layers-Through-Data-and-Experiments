@@ -195,29 +195,7 @@ The two foundational inductive biases are:
 
 ---
 
-## 7. AWS SageMaker Training & Deployment
 
-This repository includes full support for cloud orchestration on AWS SageMaker:
-
-```text
-[Local / Notebook]
-       │
-       ▼  (sagemaker.pytorch.PyTorch Estimator)
-[AWS SageMaker Training Job]  ──>  Saves weights to s3://<bucket>/model.tar.gz
-       │
-       ▼  (sagemaker.pytorch.PyTorchModel)
-[AWS SageMaker Real-Time Endpoint (ml.m5.large)]
-       │
-       ▼  (HTTP POST JSON/Image)
-[Inference Handlers: model_fn -> input_fn -> predict_fn -> output_fn]
-```
-
-### Files:
-- `src/sagemaker/entry_point_train.py`: Standalone training script for SageMaker container.
-- `src/sagemaker/inference.py`: Custom inference handlers for real-time serving.
-- `deploy_sagemaker.py`: Python SDK script to launch training and provision endpoint.
-
----
 
 ## 8. Repository Structure & Reproduction
 
